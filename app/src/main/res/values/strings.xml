@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">Pixel Solitaire</string>
+    <string name="app_title">PIXEL SOLITAIRE</string>
+    <string name="app_subtitle">CLASSIC CARD GAME</string>
+    <string name="author">Об авторе</string>
+    <string name="menu_footer">v1.0 · PIXEL SOLITAIRE</string>
+    <string name="author_intro">Индивидуальный проект на тему</string>
+    <string name="author_topic">«Разработка мобильного приложения Пасьянс»</string>
+    <string name="author_label_discipline">ДИСЦИПЛИНА</string>
+    <string name="author_discipline">МДК.01.03. Разработка мобильных приложений</string>
+    <string name="author_label_student">СТУДЕНТКА</string>
+    <string name="author_student">Хлудова Дарья Александровна</string>
+    <string name="author_label_group">ГРУППА</string>
+    <string name="author_group">404ИС-23</string>
+    <string name="author_label_supervisor">РУКОВОДИТЕЛЬ</string>
+    <string name="author_supervisor">Кусков Федор Витальевич</string>
+
+    <string name="rules_title">ПРАВИЛА ИГРЫ</string>
+    <string name="rules_subtitle">HOW TO PLAY</string>
+    <string name="rules_goal_title">ЦЕЛЬ ИГРЫ</string>
+    <string name="rules_goal_body">Необходимо собрать все 52 карты в четыре базовые стопки по мастям от туза до короля.</string>
+    <string name="rules_field_title">ИГРОВОЕ ПОЛЕ</string>
+    <string name="rules_field_body">На столе расположено семь игровых столбцов. Верхняя карта каждого столбца открыта, остальные карты закрыты.</string>
+    <string name="rules_move_title">ПЕРЕМЕЩЕНИЕ КАРТ</string>
+    <string name="rules_move_body">Карты можно перемещать между столбцами по убыванию достоинства и с чередованием цветов. Например, на красную девятку можно положить чёрную восьмёрку.</string>
+    <string name="rules_empty_title">ПУСТЫЕ СТОЛБЦЫ</string>
+    <string name="rules_empty_body">В пустой столбец разрешается помещать только короля.</string>
+    <string name="rules_foundation_title">БАЗОВЫЕ СТОПКИ</string>
+    <string name="rules_foundation_body">Карты собираются по возрастанию: от туза до короля одной масти.</string>
+    <string name="rules_stock_title">КОЛОДА</string>
+    <string name="rules_stock_body">Нажмите на колоду, чтобы открыть следующую карту. Карты открываются по одной.</string>
+    <string name="rules_victory_title">ПОБЕДА</string>
+    <string name="rules_victory_body">Игра завершается, когда все карты собраны в четырёх базовых стопках.</string>
+    <string name="game_moves">Ходы: %1$d</string>
+    <string name="game_moves_initial">Ходы: 0</string>
+
+    <string name="game_timer">Время: %1$02d:%2$02d</string>
+    <string name="game_timer_initial">Время: 00:00</string>
+
+    <string name="victory_title">Поздравляем! Победа!</string>
+    <string name="victory_message">Ходов: %1$d\nВремя: %2$s</string>
+    <string name="victory_new_game">Новая игра</string>
+    <string name="victory_back_to_menu">В меню</string>
+
+</resources>

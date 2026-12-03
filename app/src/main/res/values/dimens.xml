@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- размеры карт и перекрытие -->
+    <dimen name="card_width">42dp</dimen>
+    <dimen name="card_height">58dp</dimen>
+    <dimen name="tableau_face_up_offset">35dp</dimen>
+    <dimen name="tableau_face_down_offset">36dp</dimen>
+    <dimen name="min_visible_corner">23dp</dimen>
+    <dimen name="slot_border_width">2dp</dimen>
+</resources>

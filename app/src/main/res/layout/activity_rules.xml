@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    style="@style/Pixel.Screen"
+    android:clipChildren="false"
+    android:paddingStart="16dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="16dp">
+
+    <TextView
+        android:id="@+id/tvRulesTitle"
+        style="@style/Pixel.Text.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/rules_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvRulesSubtitle"
+        style="@style/Pixel.Text.Subtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/rules_subtitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvRulesTitle" />
+
+    <View
+        android:id="@+id/rulesDivider"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:layout_marginTop="14dp"
+        android:background="@color/gold_dim"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvRulesSubtitle" />
+
+    <FrameLayout
+        android:id="@+id/rulesPanel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_info_panel"
+        android:padding="14dp"
+        app:layout_constraintBottom_toTopOf="@id/btnBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/rulesDivider">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadeScrollbars="false"
+            android:fillViewport="true"
+            android:overScrollMode="ifContentScrolls"
+            android:scrollbarSize="4dp"
+            android:scrollbarStyle="insideInset"
+            android:scrollbarThumbVertical="@color/gold_dim">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/rules_goal_title" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesBody"
+                    android:text="@string/rules_goal_body" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/rules_field_title" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesBody"
+                    android:text="@string/rules_field_body" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/rules_move_title" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesBody"
+                    android:text="@string/rules_move_body" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/rules_empty_title" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesBody"
+                    android:text="@string/rules_empty_body" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/rules_foundation_title" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesBody"
+                    android:text="@string/rules_foundation_body" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/rules_stock_title" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesBody"
+                    android:text="@string/rules_stock_body" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/rules_victory_title" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesBody"
+                    android:text="@string/rules_victory_body" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </FrameLayout>
+
+    <Button
+        android:id="@+id/btnBack"
+        style="@style/Pixel.Button.Back"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

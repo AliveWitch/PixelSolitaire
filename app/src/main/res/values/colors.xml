@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_deep">#FF16342B</color>
+    <color name="bg_felt">#FF244A3B</color>
+    <color name="bg_panel">#FF102A21</color>
+    <color name="gold">#FFD6A85D</color>
+    <color name="gold_dim">#FF8A652F</color>
+    <color name="gold_light">#FFE6BC6E</color>
+    <color name="cream">#FFF2E9D5</color>
+    <color name="ink">#FF122019</color>
+    <color name="mint">#FF3BE38B</color>
+    <color name="red">#FFE05252</color>
+    <color name="slot_bg">#FF315B4B</color>
+    <color name="shadow">#FF0B1410</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

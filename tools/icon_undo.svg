@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="116" viewBox="0 0 128 116">
+<title>↶</title>
+<defs>
+  <pattern id="btnTexture" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="translate(4 10)">
+    <rect width="24" height="24" fill="#246344"/>
+    <rect width="12" height="12" fill="#2D7650" opacity=".55"/>
+    <rect x="12" y="12" width="12" height="12" fill="#2D7650" opacity=".55"/>
+  </pattern>
+</defs>
+<g shape-rendering="crispEdges">
+  <!-- offset shadow -->
+  <path d="M18 8H110V18H120V98H110V108H18V98H8V18H18Z" fill="#061F18"/>
+  <!-- pixel frame -->
+  <path d="M20 3H108V13H118V103H108V113H20V103H10V13H20Z" fill="#C4DDAE"/>
+  <!-- inner dark edge -->
+  <path d="M27 12H101V20H109V96H101V104H27V96H19V20H27Z" fill="#071F18"/>
+  <rect x="29" y="21" width="70" height="74" fill="url(#btnTexture)"/>
+  <rect x="33" y="25" width="62" height="3" fill="#D5E8BE" opacity=".65"/>
+  <rect x="33" y="88" width="62" height="3" fill="#061F18" opacity=".8"/>
+  <!-- inset icon tile (centered at 64,58) -->
+  <rect x="36" y="34" width="56" height="48" fill="#174B35"/>
+  <rect x="41" y="29" width="46" height="58" fill="#D5E8BE"/>
+  <rect x="46" y="34" width="36" height="48" fill="#1D5A3D"/>
+  <path d="M74.49 61.26Q74.49 59.06 73.4 57.17Q72.31 55.28 70.42 54.19Q68.54 53.1 66.34 53.1Q64.13 53.1 62.25 54.19Q60.36 55.28 59.26 57.17Q58.54 58.43 58.29 59.82L62.85 57.3V58.47L55.82 67.84H55.6L48.57 58.47V57.3L53.31 59.93Q53.58 57.12 54.99 54.7Q56.75 51.67 59.77 49.91Q62.79 48.16 66.34 48.16Q69.88 48.16 72.91 49.91Q75.93 51.67 77.68 54.69Q79.43 57.71 79.43 61.26Z" fill="#F0EBD8" shape-rendering="geometricPrecision"/>
+
+  <!-- corner pixels -->
+  <rect x="32" y="30" width="8" height="8" fill="#F0EBD8"/>
+  <rect x="88" y="78" width="8" height="8" fill="#F0EBD8"/>
+</g>
+</svg>
