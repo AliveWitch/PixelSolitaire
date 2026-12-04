@@ -4,7 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.pixelsolitaire.databinding.ActivityMainBinding
-
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 class MainActivity : AppCompatActivity() {
 
     // Backing property
@@ -21,6 +23,16 @@ class MainActivity : AppCompatActivity() {
 
         updateContinueButton()
         setupListeners()
+
+        val windowInsetsController =
+            WindowCompat.getInsetsController(window, window.decorView)
+
+        // Позволяет временно показать статус-бар при свайпе сверху
+        windowInsetsController.systemBarsBehavior =
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
+        // Скрывает только статус-бар
+        windowInsetsController.hide(WindowInsetsCompat.Type.statusBars())
     }
 
     private fun updateContinueButton() {

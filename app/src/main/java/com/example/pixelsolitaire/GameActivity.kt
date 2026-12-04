@@ -11,7 +11,6 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.pixelsolitaire.databinding.ActivityGameBinding
 import com.example.pixelsolitaire.design.PixelUi
@@ -24,7 +23,10 @@ import com.example.pixelsolitaire.game.SolitaireGame
 import com.example.pixelsolitaire.game.Suit
 import java.util.Locale
 import kotlin.math.max
-
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 class GameActivity : AppCompatActivity() {
 
     private var _binding: ActivityGameBinding? = null
@@ -91,6 +93,16 @@ class GameActivity : AppCompatActivity() {
         binding.btnBackToMenu.setOnClickListener {
             finish()
         }
+
+        val windowInsetsController =
+            WindowCompat.getInsetsController(window, window.decorView)
+
+        // Позволяет временно показать статус-бар при свайпе сверху
+        windowInsetsController.systemBarsBehavior =
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
+        // Скрывает только статус-бар
+        windowInsetsController.hide(WindowInsetsCompat.Type.statusBars())
 
         if (viewModel.gameState == null) {
             createOrRestoreGame()
