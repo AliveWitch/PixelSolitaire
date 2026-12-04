@@ -88,7 +88,6 @@ app/src/main/
 
 - Карты и иконки: **Pixel Cards by Andrey B.**, лицензия CC BY 4.0, <https://www.figma.com/community/file/1338567317484708249/pixel-cards>.
 - Шрифт: **Medeo Pixel by DNF**, лицензия OFL 1.1 (текст лицензии — `app/src/main/res/raw/ofl_medeo_pixel.txt`).
-- Исходные SVG-файлы и вспомогательные скрипты находятся в папке `tools/`.
 
 ## Проверка
 
