@@ -30,7 +30,6 @@
         <item name="android:clipToPadding">false</item>
     </style>
 
-    <!-- =====================Экраны и текст ===================== -->
 
     <style name="Pixel.Screen">
         <item name="android:background">@drawable/bg_pixel_dark</item>
@@ -127,7 +126,6 @@
         <item name="android:textAlignment">center</item>
     </style>
 
-    <!-- =====================Кнопки ===================== -->
 
     <style name="Pixel.Button" parent="Widget.AppCompat.Button">
         <item name="android:backgroundTint">@null</item>

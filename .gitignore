@@ -16,3 +16,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Секреты release-подписи
+keystore.properties
+*.jks
+*.keystore
+
+# Служебные логи
+*.log

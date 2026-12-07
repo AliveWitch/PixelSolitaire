@@ -52,6 +52,36 @@ Android-приложение с пасьянсом «Косынка» в пик�
 
 Готовый APK: `app/build/outputs/apk/debug/app-debug.apk`. Для публикации в репозитории копия лежит в `apk/app-debug.apk`, а архив исходников — `PixelSolitaire_project.zip`.
 
+## Сборка release
+
+Для публикации нужен собственный ключ подписи. Создайте его один раз в корне проекта и сохраните пароли в надёжном месте — потеря ключа не позволит выпускать обновления:
+
+```powershell
+keytool -genkeypair -v -keystore pixelsolitaire-release.jks -alias pixelsolitaire -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Затем скопируйте `keystore.properties.example` в `keystore.properties` и укажите путь к ключу, пароли и alias. Файлы `keystore.properties`, `*.jks` и `*.keystore` исключены из Git.
+
+Сборка:
+
+```powershell
+.\gradlew assembleRelease
+```
+
+Готовый APK: `app/build/outputs/apk/release/app-release.apk`. В release включены R8, обфускация и удаление неиспользуемых ресурсов; карта обфускации сохраняется в `app/build/outputs/mapping/release/mapping.txt` — её нужно хранить для разбора стектрейсов. Без `keystore.properties` собирается неподписанный `app-release-unsigned.apk`.
+
+Перед публикацией release-сборку проверяют на устройстве: R8 может удалить код, который используется только через reflection. В этом проекте reflection нет, но проверка всё равно обязательна.
+
+## Публикация в RuStore
+
+- `applicationId`: `ru.alivewitch.pixelsolitaire`; `versionCode = 1`, `versionName = "1.0.0"`.
+- Иконка 512×512 без прозрачных краёв: `store/icon_512.png`.
+- Скриншоты 720×1280: `store/screenshots/` (меню, игра, правила, автор).
+- Тексты карточки, теги и чек-лист: `store/listing.md`.
+- Политика конфиденциальности: `docs/privacy.html`. Для RuStore нужна публичная ссылка — включите GitHub Pages в настройках репозитория (Settings → Pages → Deploy from a branch → `main` / `docs`).
+
+Подробный план публикации, монетизации и защиты кода обсуждался отдельно; в коде проекта пока нет рекламных SDK и разрешения `INTERNET`.
+
 ## Структура проекта
 
 ```text
