@@ -18,8 +18,14 @@ class GameViewModel : ViewModel() {
     // Флаг «Продолжить» должен быть обработан только один раз за партию.
     var continueConsumed: Boolean = false
 
-    fun newGame(): GameState {
-        val state = solitaireGame.createNewGame()
+    // Признак текущей партии как ежедневного задания.
+    var isDailyChallenge: Boolean = false
+
+    // Защита от повторной отметки выполнения задания.
+    var dailyChallengeCompleted: Boolean = false
+
+    fun newGame(drawCount: Int = 1, seed: Long? = null): GameState {
+        val state = solitaireGame.createNewGame(drawCount, seed)
         gameState = state
         undoStack.clear()
         elapsedSeconds = 0L

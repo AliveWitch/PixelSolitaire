@@ -19,6 +19,15 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+
+        // Yandex Mobile Ads публикуется в собственном Maven-репозитории.
+        maven {
+            url = uri("https://ads.maven.yandex.net/")
+            content {
+                includeGroup("com.yandex.android")
+                includeGroupByRegex("com\\.yandex\\.ads.*")
+            }
+        }
     }
 }
 

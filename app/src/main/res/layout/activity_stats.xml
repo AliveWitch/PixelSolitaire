@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    style="@style/Pixel.Screen"
+    android:clipChildren="false"
+    android:paddingStart="16dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="16dp">
+
+    <TextView
+        android:id="@+id/tvStatsTitle"
+        style="@style/Pixel.Text.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/stats_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvStatsSubtitle"
+        style="@style/Pixel.Text.Subtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/stats_subtitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvStatsTitle" />
+
+    <View
+        android:id="@+id/statsDivider"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:layout_marginTop="14dp"
+        android:background="@color/gold_dim"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvStatsSubtitle" />
+
+    <FrameLayout
+        android:id="@+id/statsPanel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_info_panel"
+        android:padding="14dp"
+        app:layout_constraintBottom_toTopOf="@id/btnBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/statsDivider">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadeScrollbars="false"
+            android:fillViewport="true"
+            android:overScrollMode="ifContentScrolls"
+            android:scrollbarSize="4dp"
+            android:scrollbarStyle="insideInset"
+            android:scrollbarThumbVertical="@color/gold_dim">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/stats_games_played" />
+                <TextView
+                    android:id="@+id/tvGamesPlayedValue"
+                    style="@style/Pixel.Text.StatsValue"
+                    android:text="@string/stats_empty_value" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/stats_games_won" />
+                <TextView
+                    android:id="@+id/tvGamesWonValue"
+                    style="@style/Pixel.Text.StatsValue"
+                    android:text="@string/stats_empty_value" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/stats_win_rate" />
+                <TextView
+                    android:id="@+id/tvWinRateValue"
+                    style="@style/Pixel.Text.StatsValue"
+                    android:text="@string/stats_empty_value" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/stats_current_streak" />
+                <TextView
+                    android:id="@+id/tvCurrentStreakValue"
+                    style="@style/Pixel.Text.StatsValue"
+                    android:text="@string/stats_empty_value" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/stats_best_streak" />
+                <TextView
+                    android:id="@+id/tvBestStreakValue"
+                    style="@style/Pixel.Text.StatsValue"
+                    android:text="@string/stats_empty_value" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/stats_best_time" />
+                <TextView
+                    android:id="@+id/tvBestTimeValue"
+                    style="@style/Pixel.Text.StatsValue"
+                    android:text="@string/stats_empty_value" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/stats_best_moves" />
+                <TextView
+                    android:id="@+id/tvBestMovesValue"
+                    style="@style/Pixel.Text.StatsValue"
+                    android:text="@string/stats_empty_value" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/stats_daily_streak" />
+                <TextView
+                    android:id="@+id/tvDailyStreakValue"
+                    style="@style/Pixel.Text.StatsValue"
+                    android:text="@string/stats_empty_value" />
+
+                <TextView
+                    style="@style/Pixel.Text.RulesHeading"
+                    android:text="@string/stats_daily_best_streak" />
+                <TextView
+                    android:id="@+id/tvDailyBestStreakValue"
+                    style="@style/Pixel.Text.StatsValue"
+                    android:text="@string/stats_empty_value" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </FrameLayout>
+
+    <Button
+        android:id="@+id/btnBack"
+        style="@style/Pixel.Button.Back"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

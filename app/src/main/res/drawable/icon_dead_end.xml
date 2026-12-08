@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Пиксельные песочные часы для окна тупика. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+
+    <path
+        android:pathData="M5,29 h23 v3 h-23 Z"
+        android:fillColor="#8C0B1410" />
+
+    <path
+        android:pathData="M6,3 h20 v3 h-20 Z M6,26 h20 v3 h-20 Z"
+        android:fillColor="#FFD6A85D" />
+    <path
+        android:pathData="M6,6 h3 v20 h-3 Z M23,6 h3 v20 h-3 Z"
+        android:fillColor="#FF8A652F" />
+
+    <path
+        android:pathData="M10,8 h12 v3 h-12 Z M12,11 h8 v3 h-8 Z M14,14 h4 v2 h-4 Z"
+        android:fillColor="#FFF2E9D5" />
+
+    <path
+        android:pathData="M14,17 h4 v2 h-4 Z M12,19 h8 v3 h-8 Z M10,22 h12 v3 h-12 Z"
+        android:fillColor="#FFE6BC6E" />
+
+    <path
+        android:pathData="M28,9 h2 v2 h-2 Z M2,19 h2 v2 h-2 Z"
+        android:fillColor="#FF3BE38B" />
+</vector>

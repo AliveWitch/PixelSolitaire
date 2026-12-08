@@ -16,7 +16,10 @@ data class GameState(
     val foundations: Map<Suit, List<Card>>,
 
     // Количество совершённых ходов
-    val moves: Int = 0
+    val moves: Int = 0,
+
+    // Сколько карт открывается из колоды за один раз (1 или 3).
+    val drawCount: Int = 1
 ) {
 
     // Количество карт на всём поле

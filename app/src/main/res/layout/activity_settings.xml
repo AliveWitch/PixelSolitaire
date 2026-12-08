@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    style="@style/Pixel.Screen"
+    android:clipChildren="false"
+    android:paddingStart="16dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="16dp">
+
+    <TextView
+        android:id="@+id/tvSettingsTitle"
+        style="@style/Pixel.Text.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/settingsDivider"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:layout_marginTop="14dp"
+        android:background="@color/gold_dim"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSettingsTitle" />
+
+    <LinearLayout
+        android:id="@+id/settingsPanel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_info_panel"
+        android:gravity="top"
+        android:orientation="vertical"
+        android:padding="14dp"
+        app:layout_constraintBottom_toTopOf="@id/btnBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/settingsDivider">
+
+        <TextView
+            style="@style/Pixel.Text.RulesHeading"
+            android:layout_marginTop="0dp"
+            android:text="@string/settings_section_game" />
+
+        <Button
+            android:id="@+id/btnDrawMode"
+            style="@style/Pixel.Button.Settings"
+            android:layout_marginTop="10dp"
+            android:text="@string/draw_mode_one" />
+
+        <TextView
+            style="@style/Pixel.Text.RulesBody"
+            android:layout_marginTop="10dp"
+            android:text="@string/settings_draw_mode_hint" />
+
+        <TextView
+            style="@style/Pixel.Text.RulesHeading"
+            android:layout_marginTop="18dp"
+            android:text="@string/settings_section_data" />
+
+        <Button
+            android:id="@+id/btnResetStats"
+            style="@style/Pixel.Button.Settings"
+            android:layout_marginTop="10dp"
+            android:text="@string/settings_reset_stats" />
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnBack"
+        style="@style/Pixel.Button.Back"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

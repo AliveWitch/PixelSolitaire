@@ -2,18 +2,48 @@
     <string name="app_name">Pixel Solitaire</string>
     <string name="app_title">PIXEL SOLITAIRE</string>
     <string name="app_subtitle">CLASSIC CARD GAME</string>
-    <string name="author">Об авторе</string>
     <string name="menu_footer">v1.0 · PIXEL SOLITAIRE</string>
-    <string name="author_intro">Индивидуальный проект на тему</string>
-    <string name="author_topic">«Разработка мобильного приложения Пасьянс»</string>
-    <string name="author_label_discipline">ДИСЦИПЛИНА</string>
-    <string name="author_discipline">МДК.01.03. Разработка мобильных приложений</string>
-    <string name="author_label_student">СТУДЕНТКА</string>
-    <string name="author_student">Хлудова Дарья Александровна</string>
-    <string name="author_label_group">ГРУППА</string>
-    <string name="author_group">404ИС-23</string>
-    <string name="author_label_supervisor">РУКОВОДИТЕЛЬ</string>
-    <string name="author_supervisor">Кусков Федор Витальевич</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="privacy_open_error">Не удалось открыть страницу. Адрес: https://alivewitch.github.io/PixelSolitaire/privacy.html</string>
+
+    <string name="stats_title">СТАТИСТИКА</string>
+    <string name="stats_subtitle">YOUR RESULTS</string>
+    <string name="stats_games_played">СЫГРАНО ПАРТИЙ</string>
+    <string name="stats_games_won">ПОБЕД</string>
+    <string name="stats_win_rate">ПРОЦЕНТ ПОБЕД</string>
+    <string name="stats_current_streak">ТЕКУЩАЯ СЕРИЯ</string>
+    <string name="stats_best_streak">ЛУЧШАЯ СЕРИЯ</string>
+    <string name="stats_best_time">ЛУЧШЕЕ ВРЕМЯ</string>
+    <string name="stats_best_moves">МИНИМУМ ХОДОВ</string>
+    <string name="stats_daily_streak">СЕРИЯ ЗАДАНИЙ ДНЯ</string>
+    <string name="stats_daily_best_streak">ЛУЧШАЯ СЕРИЯ ЗАДАНИЙ</string>
+    <string name="stats_daily_done">выполнено сегодня</string>
+    <string name="stats_daily_not_done">не выполнено сегодня</string>
+    <string name="stats_daily_streak_value">%1$d · %2$s</string>
+    <string name="stats_empty_value">—</string>
+    <string name="stats_percent_value">%1$d%%</string>
+    <string name="hint_no_moves">Нет доступных ходов</string>
+    <string name="auto_collect">СОБРАТЬ</string>
+    <string name="draw_mode_one">Режим: по 1 карте</string>
+    <string name="draw_mode_three">Режим: по 3 карты</string>
+
+    <string name="menu_settings">НАСТРОЙКИ</string>
+    <string name="daily_challenge">ЗАДАНИЕ ДНЯ</string>
+    <string name="daily_challenge_streak">ЗАДАНИЕ ДНЯ: СЕРИЯ %1$d</string>
+    <string name="daily_challenge_done">ЗАДАНИЕ ДНЯ: ВЫПОЛНЕНО</string>
+    <string name="daily_victory_message">Задание дня выполнено! Серия: %1$d</string>
+    <string name="settings_title">НАСТРОЙКИ</string>
+    <string name="settings_section_game">ИГРА</string>
+    <string name="settings_section_data">ДАННЫЕ</string>
+    <string name="settings_draw_mode">Раздача: %1$s</string>
+    <string name="settings_draw_mode_one">по 1 карте</string>
+    <string name="settings_draw_mode_three">по 3 карты</string>
+    <string name="settings_draw_mode_hint">Применяется к новой партии. Текущая партия сохранит свой режим.</string>
+    <string name="settings_reset_stats">Сбросить статистику</string>
+    <string name="settings_reset_stats_title">Сбросить статистику?</string>
+    <string name="settings_reset_stats_message">Все рекорды и счётчики партий будут удалены с устройства.</string>
+    <string name="settings_reset_stats_confirm">Сбросить</string>
+    <string name="settings_cancel">Отмена</string>
 
     <string name="rules_title">ПРАВИЛА ИГРЫ</string>
     <string name="rules_subtitle">HOW TO PLAY</string>
@@ -37,9 +67,16 @@
     <string name="game_timer">Время: %1$02d:%2$02d</string>
     <string name="game_timer_initial">Время: 00:00</string>
 
-    <string name="victory_title">Поздравляем! Победа!</string>
-    <string name="victory_message">Ходов: %1$d\nВремя: %2$s</string>
+    <string name="victory_heading">ПОБЕДА!</string>
+    <string name="victory_subtitle">SOLITAIRE COMPLETE</string>
+    <string name="victory_label_moves">ХОДЫ</string>
+    <string name="victory_label_time">ВРЕМЯ</string>
     <string name="victory_new_game">Новая игра</string>
     <string name="victory_back_to_menu">В меню</string>
+    <string name="dead_end_title">ХОДОВ НЕТ</string>
+    <string name="dead_end_subtitle">NO AVAILABLE MOVES</string>
+    <string name="dead_end_message">Доступных ходов не осталось. Отмените последние ходы, чтобы попробовать другой вариант, или начните новую партию.</string>
+    <string name="dead_end_continue">Продолжить</string>
+    <string name="dead_end_new_game">Новая игра</string>
 
 </resources>

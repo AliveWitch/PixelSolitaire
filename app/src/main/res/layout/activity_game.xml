@@ -27,6 +27,11 @@
             android:text="@string/app_title" />
 
         <Button
+            android:id="@+id/btnHint"
+            style="@style/Pixel.Button.Game.Hint"
+            android:layout_marginEnd="8dp" />
+
+        <Button
             android:id="@+id/btnUndo"
             style="@style/Pixel.Button.Game.Undo"
             android:layout_marginEnd="8dp" />
@@ -158,8 +163,16 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <Button
+            android:id="@+id/btnAutoCollect"
+            style="@style/Pixel.Button.Game.AutoCollect"
+            android:layout_marginEnd="8dp"
+            android:text="@string/auto_collect"
+            android:visibility="gone" />
+
+        <Button
             android:id="@+id/btnNewGame"
-            style="@style/Pixel.Button.Game.NewGame" />
+            style="@style/Pixel.Button.Game.NewGame"
+            android:layout_width="172dp" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

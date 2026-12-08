@@ -28,13 +28,14 @@ object GameStateSerializer {
             "waste=$waste",
             "tableau=$tableau",
             "foundations=$foundations",
-            "moves=${state.moves}"
+            "moves=${state.moves}",
+            "drawCount=${state.drawCount}"
         ).joinToString(FIELD_DELIMITER)
     }
 
     fun deserialize(data: String): GameState {
-        val parts = data.split(FIELD_DELIMITER, limit = 6)
-        require(parts.size == 6 && parts[0] == VERSION) {
+        val parts = data.split(FIELD_DELIMITER)
+        require(parts.size in 6..7 && parts[0] == VERSION) {
             "Неверный формат сохранения"
         }
 
@@ -78,12 +79,23 @@ object GameStateSerializer {
             .toIntOrNull()
             ?: throw IllegalArgumentException("Неверное количество ходов")
 
+        val drawCount = if (parts.size >= 7) {
+            parts[6]
+                .afterPrefix("drawCount=")
+                .toIntOrNull()
+                ?.coerceIn(1, 3)
+                ?: 1
+        } else {
+            1
+        }
+
         return GameState(
             stock = stock,
             waste = waste,
             tableau = tableau,
             foundations = foundations,
-            moves = moves
+            moves = moves,
+            drawCount = drawCount
         )
     }
 

@@ -13,6 +13,12 @@ val keystoreProperties = Properties().apply {
     }
 }
 
+// Боевой ID блока межстраничной рекламы передаётся при сборке:
+// .\gradlew assembleRelease -PyandexInterstitialAdUnitId=ваш-id
+// Без него release собирается без рекламы, чтобы в магазин не попал демоблок.
+val yandexInterstitialAdUnitId =
+    (findProperty("yandexInterstitialAdUnitId") as String?)?.trim().orEmpty()
+
 android {
     namespace = "com.example.pixelsolitaire"
     compileSdk {
@@ -31,6 +37,7 @@ android {
     // добавим viewBinding
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 
     signingConfigs {
@@ -45,11 +52,25 @@ android {
     }
 
     buildTypes {
+        debug {
+            // В debug всегда используется демонстрационный блок Яндекса.
+            buildConfigField(
+                "String",
+                "YANDEX_INTERSTITIAL_AD_UNIT_ID",
+                "\"demo-interstitial-yandex\""
+            )
+        }
         release {
             // Без keystore.properties release собирается неподписанным.
             if (keystorePropertiesFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }
+            // Пустой ID отключает рекламу в release до получения боевого блока.
+            buildConfigField(
+                "String",
+                "YANDEX_INTERSTITIAL_AD_UNIT_ID",
+                "\"$yandexInterstitialAdUnitId\""
+            )
             optimization {
                 enable = true
                 keepRules {
@@ -71,6 +92,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.material)
+    implementation(libs.yandex.mobileads)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

@@ -56,6 +56,12 @@
         <item name="android:textSize">11sp</item>
     </style>
 
+    <style name="Pixel.Text.Link" parent="Pixel.Text.Footer">
+        <item name="android:textColor">@color/gold</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
     <style name="Pixel.Text.Title" parent="Pixel.Text">
         <item name="android:textColor">@color/gold</item>
         <item name="android:textSize">26sp</item>
@@ -106,26 +112,14 @@
         <item name="android:justificationMode" tools:targetApi="26">inter_word</item>
     </style>
 
-    <style name="Pixel.Text.AuthorInfo" parent="Pixel.Text">
-        <item name="android:textColor">@color/cream</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:lineSpacingExtra">2dp</item>
-        <item name="android:gravity">center_horizontal</item>
-        <item name="android:textAlignment">center</item>
-    </style>
-
-    <style name="Pixel.Text.AuthorLabel" parent="Pixel.Text">
+    <style name="Pixel.Text.StatsValue" parent="Pixel.Text.Body">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">6dp</item>
-        <item name="android:textColor">@color/gold</item>
-        <item name="android:textSize">20sp</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textColor">@color/cream</item>
+        <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">0.12</item>
-        <item name="android:gravity">center_horizontal</item>
-        <item name="android:textAlignment">center</item>
     </style>
-
 
     <style name="Pixel.Button" parent="Widget.AppCompat.Button">
         <item name="android:backgroundTint">@null</item>
@@ -155,12 +149,33 @@
         <item name="android:background">@drawable/btn_continue_frame</item>
     </style>
 
+    <style name="Pixel.Button.Menu.Daily" parent="Pixel.Button.Menu">
+        <item name="android:background">@drawable/btn_stats_frame</item>
+        <item name="android:textColor">@color/cream</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
     <style name="Pixel.Button.Menu.Rules" parent="Pixel.Button.Menu">
         <item name="android:background">@drawable/btn_rules_frame</item>
     </style>
 
-    <style name="Pixel.Button.Menu.Author" parent="Pixel.Button.Menu">
-        <item name="android:background">@drawable/btn_author_frame</item>
+    <style name="Pixel.Button.Menu.Stats" parent="Pixel.Button.Menu">
+        <item name="android:background">@drawable/btn_stats_frame</item>
+        <item name="android:textColor">@color/cream</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="Pixel.Button.Menu.Settings" parent="Pixel.Button.Menu">
+        <item name="android:background">@drawable/btn_stats_frame</item>
+        <item name="android:textColor">@color/cream</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="Pixel.Button.Settings" parent="Pixel.Button.Back">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:textColor">@color/cream</item>
+        <item name="android:textSize">16sp</item>
     </style>
 
     <style name="Pixel.Button.Back" parent="Pixel.Button">
@@ -173,9 +188,83 @@
         <item name="android:background">@drawable/btn_new_game_frame</item>
     </style>
 
+    <style name="Pixel.Button.Game.AutoCollect" parent="Pixel.Button">
+        <item name="android:layout_width">108dp</item>
+        <item name="android:layout_height">66dp</item>
+        <item name="android:background">@drawable/btn_stats_frame</item>
+        <item name="android:textColor">@color/cream</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Pixel.Text.DialogTitle" parent="Pixel.Text">
+        <item name="android:textColor">@color/gold</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
+    <style name="Pixel.Text.DialogSubtitle" parent="Pixel.Text">
+        <item name="android:textColor">@color/gold_dim</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.22</item>
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
+    <style name="Pixel.Text.DialogBody" parent="Pixel.Text">
+        <item name="android:textColor">@color/cream</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">5dp</item>
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
+    <style name="Pixel.Text.DialogStatLabel" parent="Pixel.Text">
+        <item name="android:textColor">@color/gold_dim</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.16</item>
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
+    <style name="Pixel.Text.DialogStatValue" parent="Pixel.Text">
+        <item name="android:textColor">@color/cream</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
+    <style name="Pixel.Text.DialogDaily" parent="Pixel.Text">
+        <item name="android:textColor">@color/mint</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
+    <style name="Pixel.Button.Dialog" parent="Pixel.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">58dp</item>
+    </style>
+
+    <style name="Pixel.Button.Dialog.Primary" parent="Pixel.Button.Dialog">
+        <item name="android:background">@drawable/btn_new_game_frame</item>
+    </style>
+
+    <style name="Pixel.Button.Dialog.Secondary" parent="Pixel.Button.Dialog">
+        <item name="android:background">@drawable/btn_menu_frame</item>
+    </style>
+
+    <style name="Pixel.Button.Dialog.Continue" parent="Pixel.Button.Dialog">
+        <item name="android:background">@drawable/btn_continue_frame</item>
+    </style>
+
     <style name="Pixel.Button.Game.Icon" parent="Pixel.Button">
         <item name="android:layout_width">44dp</item>
         <item name="android:layout_height">40dp</item>
+    </style>
+
+    <style name="Pixel.Button.Game.Hint" parent="Pixel.Button.Game.Icon">
+        <item name="android:background">@drawable/icon_hint_frame</item>
     </style>
 
     <style name="Pixel.Button.Game.Undo" parent="Pixel.Button.Game.Icon">

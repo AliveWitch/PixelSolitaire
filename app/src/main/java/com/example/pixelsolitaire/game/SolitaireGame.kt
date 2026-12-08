@@ -4,9 +4,9 @@ package com.example.pixelsolitaire.game
 class SolitaireGame {
 
     // Создание новой партии
-    fun createNewGame(): GameState {
+    fun createNewGame(drawCount: Int = 1, seed: Long? = null): GameState {
 
-        val deck = Deck.shuffled()
+        val deck = Deck.shuffled(seed)
 
         // Создаём семь игровых столбцов
         val tableau = mutableListOf<List<Card>>()
@@ -56,18 +56,21 @@ class SolitaireGame {
             waste = emptyList(),
             tableau = tableau,
             foundations = foundations,
-            moves = 0
+            moves = 0,
+            drawCount = drawCount.coerceIn(1, 3)
         )
     }
 
     fun drawFromStock(state: GameState): GameState {
-        // Если колода не пуста — открываем верхнюю карту
+        // Если колода не пуста — открываем одну или три карты
         if (state.stock.isNotEmpty()) {
-            val card = state.stock.last()
+            val drawCount = state.drawCount.coerceIn(1, 3)
+            val cardsToDraw = state.stock.takeLast(drawCount)
+            val remainingStock = state.stock.dropLast(cardsToDraw.size)
 
             return state.copy(
-                stock = state.stock.dropLast(1),
-                waste = state.waste + card.copy(isFaceUp = true),
+                stock = remainingStock,
+                waste = state.waste + cardsToDraw.map { it.copy(isFaceUp = true) },
                 moves = state.moves + 1
             )
         }

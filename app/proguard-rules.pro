@@ -1,6 +1,5 @@
 # Правила R8 для release-сборки Pixel Solitaire.
-# Приложение не использует reflection и внешних SDK, поэтому достаточно
-# сохранить номера строк: стектрейсы останутся читаемыми, имена — обфусцируются.
+# Приложение не использует reflection; рекламный SDK поставляет свои consumer rules.
 
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile

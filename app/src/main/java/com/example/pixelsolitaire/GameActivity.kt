@@ -1,6 +1,8 @@
 package com.example.pixelsolitaire
 
+import android.app.Dialog
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.Handler
@@ -8,10 +10,12 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.DragEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import androidx.appcompat.app.AlertDialog
+import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
+import com.example.pixelsolitaire.ads.InterstitialAdController
 import com.example.pixelsolitaire.databinding.ActivityGameBinding
 import com.example.pixelsolitaire.design.PixelUi
 import com.example.pixelsolitaire.design.applyEmptySlot
@@ -36,6 +40,7 @@ class GameActivity : AppCompatActivity() {
 
     private val solitaireGame = SolitaireGame()
     private lateinit var viewModel: GameViewModel
+    private lateinit var interstitialAds: InterstitialAdController
 
     // Возвращает текущее состояние партии
     private val gameState: GameState get() = requireNotNull(viewModel.gameState) { "Игра не инициализирована" }
@@ -47,11 +52,30 @@ class GameActivity : AppCompatActivity() {
     // Выбрана ли карта из сброса
     private var isWasteSelected = false
 
+    // Подсвеченный столбец-получатель для подсказки.
+    private var hintDestinationColumn: Int? = null
+
+    // Подсвеченная базовая стопка для подсказки.
+    private var hintDestinationSuit: Suit? = null
+
+    // Окно тупика показывается один раз до следующего действия игрока.
+    private var lossDialogShown = false
+
     // Источник текущего перетаскивания
     private data class DragSource(
         val fromWaste: Boolean,
         val columnIndex: Int = -1,
         val cardIndex: Int = -1
+    )
+
+    // Подсказка одного возможного хода.
+    private data class HintMove(
+        val fromWaste: Boolean = false,
+        val fromColumn: Int = -1,
+        val cardIndex: Int = -1,
+        val toFoundationSuit: Suit? = null,
+        val toColumn: Int = -1,
+        val drawStock: Boolean = false,
     )
 
     private val timerHandler = Handler(Looper.getMainLooper())
@@ -68,6 +92,9 @@ class GameActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_CONTINUE = "com.example.pixelsolitaire.extra.CONTINUE"
+
+        // Флаг для запуска ежедневного задания.
+        const val EXTRA_DAILY = "com.example.pixelsolitaire.extra.DAILY"
     }
 
     // Отсчитывает время каждую секунду
@@ -87,6 +114,8 @@ class GameActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         viewModel = ViewModelProvider(this)[GameViewModel::class.java]
+        interstitialAds = InterstitialAdController(this)
+        interstitialAds.preload()
 
         binding.tvStock.applySlotStyle("stock")
 
@@ -127,8 +156,10 @@ class GameActivity : AppCompatActivity() {
         binding.tvFoundationHearts.setOnClickListener { onFoundationClicked(Suit.HEARTS) }
         binding.tvFoundationDiamonds.setOnClickListener { onFoundationClicked(Suit.DIAMONDS) }
         binding.tvFoundationClubs.setOnClickListener { onFoundationClicked(Suit.CLUBS) }
-        binding.btnNewGame.setOnClickListener { startNewGame() }
+        binding.btnNewGame.setOnClickListener { startNewGameWithAd() }
         binding.btnUndo.setOnClickListener { undoMove() }
+        binding.btnHint.setOnClickListener { showHint() }
+        binding.btnAutoCollect.setOnClickListener { autoCollectToFoundations() }
         setupDragAndDrop()
     }
 
@@ -305,7 +336,7 @@ class GameActivity : AppCompatActivity() {
         clearSelection()
         renderPiles()
         renderTableau()
-        checkVictory()
+        checkGameEnd()
         return true
     }
 
@@ -314,19 +345,168 @@ class GameActivity : AppCompatActivity() {
         clearSelection()
 
         val newState = solitaireGame.drawFromStock(gameState)
+        val moved = newState != gameState
 
-        if (newState != gameState) {
+        if (moved) {
             saveStateForUndo()
             viewModel.gameState = newState
         }
 
         renderPiles()
         renderTableau()
+
+        if (moved) {
+            checkGameEnd()
+        }
+    }
+
+    // Собирает все возможные карты в базовые стопки.
+    private fun autoCollectToFoundations() {
+        if (!canAutoCollect()) return
+
+        var result = gameState
+        while (true) {
+            val next = findFoundationCollectMove(result) ?: break
+            result = next
+        }
+
+        if (result == gameState) return
+
+        saveStateForUndo()
+        viewModel.gameState = result
+        clearSelection()
+        renderPiles()
+        renderTableau()
+        checkGameEnd()
+    }
+
+    // Проверяет, доступен ли автосбор.
+    private fun canAutoCollect(): Boolean {
+        if (gameState.stock.isNotEmpty()) return false
+        if (gameState.tableau.any { column -> column.any { !it.isFaceUp } }) return false
+        return findFoundationCollectMove(gameState) != null
+    }
+
+    // Находит один ход в базовую стопку для автосбора.
+    private fun findFoundationCollectMove(state: GameState): GameState? {
+        if (state.waste.isNotEmpty()) {
+            val next = solitaireGame.moveWasteToFoundation(state)
+            if (next != state) return next
+        }
+
+        for (columnIndex in state.tableau.indices) {
+            val column = state.tableau[columnIndex]
+            if (column.isEmpty() || !column.last().isFaceUp) continue
+            val next = solitaireGame.moveTableauToFoundation(state, columnIndex)
+            if (next != state) return next
+        }
+
+        return null
+    }
+
+    // Проверяет победу и тупик после изменения партии.
+    private fun checkGameEnd() {
+        checkVictory()
+        if (!viewModel.isGameOver) {
+            checkDeadEnd()
+        }
+    }
+
+    // Проверяет, остались ли у игрока доступные ходы.
+    private fun hasAnyMove(state: GameState): Boolean {
+        for (columnIndex in state.tableau.indices) {
+            val column = state.tableau[columnIndex]
+            if (column.isEmpty()) continue
+
+            val lastIndex = column.lastIndex
+            val lastCard = column[lastIndex]
+            if (lastCard.isFaceUp &&
+                solitaireGame.moveTableauToFoundation(state, columnIndex) != state
+            ) {
+                return true
+            }
+
+            val firstFaceUp = column.indexOfFirst { it.isFaceUp }
+            if (firstFaceUp == -1) continue
+
+            for (cardIndex in firstFaceUp..lastIndex) {
+                for (toColumn in state.tableau.indices) {
+                    if (toColumn == columnIndex) continue
+                    if (solitaireGame.moveTableauCards(
+                            state,
+                            columnIndex,
+                            cardIndex,
+                            toColumn
+                        ) != state
+                    ) {
+                        return true
+                    }
+                }
+            }
+        }
+
+        if (state.waste.isNotEmpty()) {
+            if (solitaireGame.moveWasteToFoundation(state) != state) return true
+
+            for (toColumn in state.tableau.indices) {
+                if (solitaireGame.moveWasteToTableau(state, toColumn) != state) {
+                    return true
+                }
+            }
+        }
+
+        return false
+    }
+
+    // Проверяет, закончились ли ходы с учётом полного круга колоды.
+    private fun isDeadEnd(state: GameState): Boolean {
+        if (state.stock.isNotEmpty()) return false
+        if (hasAnyMove(state)) return false
+
+        var simulated = state
+        repeat(60) {
+            val next = solitaireGame.drawFromStock(simulated)
+            if (next == simulated) return true
+            simulated = next
+            if (hasAnyMove(simulated)) return false
+        }
+
+        return true
+    }
+
+    // Показывает сообщение о тупике.
+    private fun checkDeadEnd() {
+        if (lossDialogShown || !isDeadEnd(gameState)) return
+
+        lossDialogShown = true
+        val dialog = Dialog(this)
+        dialog.setContentView(R.layout.dialog_dead_end)
+        dialog.setCancelable(true)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
+        dialog.findViewById<View>(R.id.btnDeadEndContinue).setOnClickListener {
+            dialog.dismiss()
+        }
+        dialog.findViewById<View>(R.id.btnDeadEndNewGame).setOnClickListener {
+            dialog.dismiss()
+            lossDialogShown = false
+            startNewGameWithAd()
+        }
+        dialog.setOnDismissListener {
+            lossDialogShown = false
+        }
+
+        dialog.show()
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.9f).toInt(),
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
     }
 
     // Отображает колоду, сброс и базы
     private fun renderPiles() {
         val stockCard = gameState.stock.lastOrNull()
+        binding.tvStock.foreground = null
 
         if (stockCard == null) {
             binding.tvStock.applySlotStyle("stock_empty")
@@ -369,13 +549,24 @@ class GameActivity : AppCompatActivity() {
 
         for ((suit, view) in foundationViews) {
             val topCard = gameState.foundations[suit].orEmpty().lastOrNull()
+            val isHintTarget = hintDestinationSuit == suit
 
             if (topCard == null) {
                 view.applyEmptySlot(foundationSlots.getValue(suit))
+                if (isHintTarget) {
+                    view.foreground = GradientDrawable().apply {
+                        shape = GradientDrawable.RECTANGLE
+                        setStroke(dp(2), PixelUi.gold(this@GameActivity))
+                        setColor(Color.TRANSPARENT)
+                    }
+                } else {
+                    view.foreground = null
+                }
             } else {
+                view.foreground = null
                 view.renderCardFrame(
                     topCard,
-                    "normal",
+                    if (isHintTarget) "selected" else "normal",
                     fallbackCardWidth,
                     fallbackCardHeight
                 )
@@ -421,7 +612,7 @@ class GameActivity : AppCompatActivity() {
             renderPiles()
             renderTableau()
 
-            checkVictory()
+            checkGameEnd()
         }
     }
 
@@ -468,6 +659,13 @@ class GameActivity : AppCompatActivity() {
             if (cards.isEmpty()) {
                 val emptySlot = FrameLayout(this)
                 emptySlot.applyEmptySlot("tableau_empty")
+                if (hintDestinationColumn == columnIndex) {
+                    emptySlot.foreground = GradientDrawable().apply {
+                        shape = GradientDrawable.RECTANGLE
+                        setStroke(dp(2), PixelUi.gold(this@GameActivity))
+                        setColor(Color.TRANSPARENT)
+                    }
+                }
                 emptySlot.setOnClickListener {
                     onEmptyColumnClicked(columnIndex)
                 }
@@ -483,9 +681,11 @@ class GameActivity : AppCompatActivity() {
                             selectedCardIndex != null &&
                             cardIndex >= selectedCardIndex!!
 
+                val isHintTarget = hintDestinationColumn == columnIndex && cardIndex == cards.lastIndex
                 val stateName = when {
                     !card.isFaceUp -> "facedown"
                     isSelected -> "selected"
+                    isHintTarget -> "selected"
                     else -> "normal"
                 }
 
@@ -522,6 +722,8 @@ class GameActivity : AppCompatActivity() {
         }
 
         binding.tvMoves.text = getString(R.string.game_moves, gameState.moves)
+        binding.btnAutoCollect.visibility =
+            if (canAutoCollect()) View.VISIBLE else View.GONE
     }
 
     // Обрабатывает клик по пустому столбцу
@@ -542,8 +744,9 @@ class GameActivity : AppCompatActivity() {
             gameState,
             columnIndex
         )
+        val moved = newState != gameState
 
-        if (newState != gameState) {
+        if (moved) {
             saveStateForUndo()
             viewModel.gameState = newState
         }
@@ -551,6 +754,10 @@ class GameActivity : AppCompatActivity() {
         clearSelection()
         renderPiles()
         renderTableau()
+
+        if (moved) {
+            checkGameEnd()
+        }
     }
 
     // Обрабатывает клик по карте столбца
@@ -591,8 +798,9 @@ class GameActivity : AppCompatActivity() {
             sourceCard,
             targetColumn
         )
+        val moved = newState != gameState
 
-        if (newState != gameState) {
+        if (moved) {
             saveStateForUndo()
             viewModel.gameState = newState
         }
@@ -600,6 +808,10 @@ class GameActivity : AppCompatActivity() {
         clearSelection()
         renderPiles()
         renderTableau()
+
+        if (moved) {
+            checkGameEnd()
+        }
     }
 
     // Сбрасывает выделение
@@ -607,6 +819,106 @@ class GameActivity : AppCompatActivity() {
         selectedColumnIndex = null
         selectedCardIndex = null
         isWasteSelected = false
+        hintDestinationColumn = null
+        hintDestinationSuit = null
+    }
+
+    // Показывает возможный ход.
+    private fun showHint() {
+        val hint = findHint()
+        if (hint == null) {
+            android.widget.Toast.makeText(this, R.string.hint_no_moves, android.widget.Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        clearSelection()
+        if (hint.drawStock) {
+            highlightStock()
+            return
+        }
+
+        if (hint.fromWaste) {
+            isWasteSelected = true
+        } else {
+            selectedColumnIndex = hint.fromColumn
+            selectedCardIndex = hint.cardIndex
+        }
+        hintDestinationColumn = hint.toColumn.takeIf { it >= 0 }
+        hintDestinationSuit = hint.toFoundationSuit
+
+        renderPiles()
+        renderTableau()
+    }
+
+    // Подсвечивает колоду как подсказку.
+    private fun highlightStock() {
+        renderPiles()
+        renderTableau()
+        binding.tvStock.foreground = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            setStroke(dp(2), PixelUi.gold(this@GameActivity))
+            setColor(Color.TRANSPARENT)
+        }
+        binding.tvStock.postDelayed({
+            if (_binding != null) binding.tvStock.foreground = null
+        }, 900)
+    }
+
+    // Ищет доступный ход для подсказки.
+    private fun findHint(): HintMove? {
+        // Сначала проверяем перенос в базовые стопки.
+        for (columnIndex in gameState.tableau.indices) {
+            val column = gameState.tableau[columnIndex]
+            if (column.isEmpty()) continue
+            val cardIndex = column.lastIndex
+            val card = column[cardIndex]
+            if (!card.isFaceUp) continue
+            if (solitaireGame.moveTableauToFoundation(gameState, columnIndex) != gameState) {
+                return HintMove(fromColumn = columnIndex, cardIndex = cardIndex, toFoundationSuit = card.suit)
+            }
+        }
+        if (gameState.waste.isNotEmpty()) {
+            val wasteCard = gameState.waste.last()
+            if (solitaireGame.moveWasteToFoundation(gameState) != gameState) {
+                return HintMove(fromWaste = true, toFoundationSuit = wasteCard.suit)
+            }
+        }
+
+        // Затем ищем переносы между столбцами.
+        for (fromColumn in gameState.tableau.indices) {
+            val column = gameState.tableau[fromColumn]
+            val firstFaceUp = column.indexOfFirst { it.isFaceUp }
+            if (firstFaceUp == -1) continue
+
+            for (cardIndex in firstFaceUp..column.lastIndex) {
+                val card = column[cardIndex]
+                for (toColumn in gameState.tableau.indices) {
+                    if (toColumn == fromColumn) continue
+                    val destination = gameState.tableau[toColumn]
+                    // Не предлагаем бессмысленный перенос короля из столбца, где он уже сверху.
+                    if (destination.isEmpty() && card.rank == 13 && cardIndex == 0) continue
+                    if (solitaireGame.moveTableauCards(gameState, fromColumn, cardIndex, toColumn) != gameState) {
+                        return HintMove(fromColumn = fromColumn, cardIndex = cardIndex, toColumn = toColumn)
+                    }
+                }
+            }
+        }
+
+        // Затем карта из сброса на столбец.
+        if (gameState.waste.isNotEmpty()) {
+            for (toColumn in gameState.tableau.indices) {
+                if (solitaireGame.moveWasteToTableau(gameState, toColumn) != gameState) {
+                    return HintMove(fromWaste = true, toColumn = toColumn)
+                }
+            }
+        }
+
+        // Если ходов на поле нет, но можно взять/перелистать колоду.
+        if (gameState.stock.isNotEmpty() || gameState.waste.isNotEmpty()) {
+            return HintMove(drawStock = true)
+        }
+
+        return null
     }
 
     // Переводит dp в пиксели
@@ -623,23 +935,54 @@ class GameActivity : AppCompatActivity() {
     }
 
     // Создаёт или восстанавливает партию
-    private fun createOrRestoreGame() {
+    private fun createOrRestoreGame(forceNew: Boolean = false) {
         clearSelection()
         stopTimer()
 
+        val isDailyIntent = intent.getBooleanExtra(EXTRA_DAILY, false)
         val shouldContinue = !viewModel.continueConsumed &&
                 intent.getBooleanExtra(EXTRA_CONTINUE, false)
+        val shouldStartDaily = !viewModel.continueConsumed && isDailyIntent
         viewModel.continueConsumed = true
 
-        if (shouldContinue) {
+        // При повороте экрана сохраняем текущую партию из ViewModel.
+        if (!forceNew && viewModel.gameState != null && !shouldContinue && !shouldStartDaily) {
+            renderAfterLayout()
+            return
+        }
+
+        var startedFreshGame = false
+        if (shouldStartDaily) {
+            if (viewModel.gameState != null && !viewModel.isGameOver) {
+                StatsStorage.resetWinStreak(this)
+            }
+            viewModel.newGame(GameSettingsStorage.loadDrawCount(this), DailyChallengeStorage.todaySeed())
+            viewModel.isDailyChallenge = true
+            viewModel.dailyChallengeCompleted = false
+            startedFreshGame = true
+        } else if (shouldContinue) {
             val savedGame = GameSaveStorage.load(this)
             if (savedGame != null) {
                 viewModel.restore(savedGame.first, savedGame.second)
             } else {
-                viewModel.newGame()
+                viewModel.newGame(GameSettingsStorage.loadDrawCount(this))
+                startedFreshGame = true
             }
+            viewModel.isDailyChallenge = false
+            viewModel.dailyChallengeCompleted = false
         } else {
-            viewModel.newGame()
+            // Незавершённая партия прерывается новой раздачей — серия побед сбрасывается.
+            if (viewModel.gameState != null && !viewModel.isGameOver) {
+                StatsStorage.resetWinStreak(this)
+            }
+            viewModel.newGame(GameSettingsStorage.loadDrawCount(this))
+            viewModel.isDailyChallenge = false
+            viewModel.dailyChallengeCompleted = false
+            startedFreshGame = true
+        }
+
+        if (startedFreshGame) {
+            StatsStorage.recordGameStarted(this)
         }
 
         renderAfterLayout()
@@ -647,8 +990,17 @@ class GameActivity : AppCompatActivity() {
 
     // Начинает новую партию
     private fun startNewGame() {
-        createOrRestoreGame()
+        createOrRestoreGame(forceNew = true)
         startTimer()
+    }
+
+    // Показывает рекламу между партиями и запускает новую раздачу.
+    private fun startNewGameWithAd() {
+        stopTimer()
+        interstitialAds.showBetweenGames {
+            if (isFinishing || isDestroyed) return@showBetweenGames
+            startNewGame()
+        }
     }
 
     // Сохраняет состояние для отмены
@@ -667,31 +1019,58 @@ class GameActivity : AppCompatActivity() {
 
     // Проверяет победу и показывает диалог
     private fun checkVictory() {
-        if (!gameState.isWon) return
+        if (!gameState.isWon || viewModel.isGameOver) return
 
         viewModel.isGameOver = true
         stopTimer()
-        GameSaveStorage.clear(this)
+        // Ежедневная партия не сохраняется и не затирает обычное сохранение.
+        if (!viewModel.isDailyChallenge) {
+            GameSaveStorage.clear(this)
+        }
+        StatsStorage.recordWin(this, gameState.moves, viewModel.elapsedSeconds)
 
         val finalTime = formatElapsed(viewModel.elapsedSeconds)
+        var dailyStreak: Int? = null
 
-        AlertDialog.Builder(this)
-            .setTitle(R.string.victory_title)
-            .setMessage(
-                getString(
-                    R.string.victory_message,
-                    gameState.moves,
-                    finalTime
-                )
-            )
-            .setCancelable(false)
-            .setPositiveButton(R.string.victory_new_game) { _, _ ->
+        if (viewModel.isDailyChallenge && !viewModel.dailyChallengeCompleted) {
+            dailyStreak = DailyChallengeStorage.recordCompletion(this).currentStreak
+            viewModel.dailyChallengeCompleted = true
+        }
+
+        val dialog = Dialog(this)
+        dialog.setContentView(R.layout.dialog_victory)
+        dialog.setCancelable(false)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
+        dialog.findViewById<TextView>(R.id.tvVictoryMoves).text =
+            gameState.moves.toString()
+        dialog.findViewById<TextView>(R.id.tvVictoryTime).text = finalTime
+
+        val dailyView = dialog.findViewById<TextView>(R.id.tvVictoryDaily)
+        if (dailyStreak == null) {
+            dailyView.visibility = View.GONE
+        } else {
+            dailyView.visibility = View.VISIBLE
+            dailyView.text = getString(R.string.daily_victory_message, dailyStreak)
+        }
+
+        dialog.findViewById<View>(R.id.btnVictoryNewGame).setOnClickListener {
+            dialog.dismiss()
+            interstitialAds.showBetweenGames {
+                if (isFinishing || isDestroyed) return@showBetweenGames
                 startNewGame()
             }
-            .setNegativeButton(R.string.victory_back_to_menu) { _, _ ->
-                finish()
-            }
-            .show()
+        }
+        dialog.findViewById<View>(R.id.btnVictoryMenu).setOnClickListener {
+            dialog.dismiss()
+            finish()
+        }
+
+        dialog.show()
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.88f).toInt(),
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
     }
 
     // Возвращает время в секундах
@@ -757,7 +1136,11 @@ class GameActivity : AppCompatActivity() {
     override fun onPause() {
         stopTimer()
 
-        if (viewModel.gameState != null && !viewModel.isGameOver) {
+        // Ежедневную партию не сохраняем: она проходится за один заход.
+        if (viewModel.gameState != null &&
+            !viewModel.isGameOver &&
+            !viewModel.isDailyChallenge
+        ) {
             GameSaveStorage.save(this, gameState, viewModel.elapsedSeconds)
         }
 
@@ -767,6 +1150,9 @@ class GameActivity : AppCompatActivity() {
     // Очищает таймер при выходе
     override fun onDestroy() {
         stopTimer()
+        if (::interstitialAds.isInitialized) {
+            interstitialAds.destroy()
+        }
 
         super.onDestroy()
         _binding = null

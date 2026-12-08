@@ -1,4 +1,4 @@
-package com.example.pixelsolitaire.game
+﻿package com.example.pixelsolitaire.game
 
 class Deck private constructor(
     private val cards: MutableList<Card>
@@ -20,7 +20,7 @@ class Deck private constructor(
 
     companion object {
         // Создание и перемешивание новой колоды
-        fun shuffled(): Deck {
+        fun shuffled(seed: Long? = null): Deck {
 
             val cards = mutableListOf<Card>()
 
@@ -34,7 +34,11 @@ class Deck private constructor(
                     )
                 }
             }
-            cards.shuffle()
+            if (seed == null) {
+                cards.shuffle()
+            } else {
+                cards.shuffle(java.util.Random(seed))
+            }
             return Deck(cards)
         }
     }

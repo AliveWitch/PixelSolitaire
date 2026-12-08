@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Пиксельная корона для окна победы. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+
+    <path
+        android:pathData="M3,27 h29 v4 h-29 Z"
+        android:fillColor="#8C0B1410" />
+
+    <path
+        android:pathData="M4,20 h24 v7 h-24 Z"
+        android:fillColor="#FFD6A85D" />
+    <path
+        android:pathData="M4,11 h5 v9 h-5 Z"
+        android:fillColor="#FFD6A85D" />
+    <path
+        android:pathData="M23,11 h5 v9 h-5 Z"
+        android:fillColor="#FFD6A85D" />
+    <path
+        android:pathData="M13,4 h6 v16 h-6 Z"
+        android:fillColor="#FFD6A85D" />
+
+    <path
+        android:pathData="M4,11 h2 v9 h-2 Z M13,4 h2 v16 h-2 Z M23,11 h2 v9 h-2 Z M4,20 h24 v2 h-24 Z"
+        android:fillColor="#FFE6BC6E" />
+
+    <path
+        android:pathData="M4,25 h24 v2 h-24 Z"
+        android:fillColor="#FF8A652F" />
+
+    <path
+        android:pathData="M6,7 h3 v3 h-3 Z"
+        android:fillColor="#FF3BE38B" />
+    <path
+        android:pathData="M14,1 h4 v4 h-4 Z"
+        android:fillColor="#FF3BE38B" />
+    <path
+        android:pathData="M23,7 h3 v3 h-3 Z"
+        android:fillColor="#FF3BE38B" />
+
+    <path
+        android:pathData="M9,22 h3 v3 h-3 Z M15,22 h3 v3 h-3 Z M21,22 h3 v3 h-3 Z"
+        android:fillColor="#FF3BE38B" />
+
+    <path
+        android:pathData="M1,5 h2 v2 h-2 Z M29,17 h2 v2 h-2 Z"
+        android:fillColor="#FFF2E9D5" />
+</vector>
