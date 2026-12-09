@@ -27,6 +27,8 @@
     <string name="draw_mode_one">Режим: по 1 карте</string>
     <string name="draw_mode_three">Режим: по 3 карты</string>
 
+    <string name="menu_new_game">НОВАЯ ИГРА</string>
+    <string name="menu_continue">ПРОДОЛЖИТЬ</string>
     <string name="menu_settings">НАСТРОЙКИ</string>
     <string name="daily_challenge">ЗАДАНИЕ ДНЯ</string>
     <string name="daily_challenge_streak">ЗАДАНИЕ ДНЯ: СЕРИЯ %1$d</string>

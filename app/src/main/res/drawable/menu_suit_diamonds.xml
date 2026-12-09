@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Квадрат с мастью «бубны» для кнопок главного меню. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="33dp"
+    android:viewportWidth="56"
+    android:viewportHeight="58">
+
+    <path
+        android:pathData="M0,5 h56 v48 h-56 Z"
+        android:fillColor="#FF174B35" />
+    <path
+        android:pathData="M5,0 h46 v58 h-46 Z"
+        android:fillColor="#FFD5E8BE" />
+    <path
+        android:pathData="M10,5 h36 v48 h-36 Z"
+        android:fillColor="#FF246B49" />
+
+    <group
+        android:translateX="-48"
+        android:translateY="-29">
+        <path
+            android:pathData="M76.0 45.130468750000006 84.3505859375 55.971289062500006Q85.49609375 57.382421875000006 85.49609375 57.598242187500006L76.0 69.9Q75.80078125 69.7671875 66.470703125 57.598242187500006Q66.470703125 57.365820312500006 68.3134765625 55.074804687500006Z"
+            android:fillColor="#FFD98787" />
+    </group>
+</vector>

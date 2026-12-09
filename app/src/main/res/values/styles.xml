@@ -141,50 +141,65 @@
         <item name="android:layout_height">66dp</item>
     </style>
 
-    <style name="Pixel.Button.Menu.NewGame" parent="Pixel.Button.Menu">
-        <item name="android:background">@drawable/btn_new_game_frame</item>
-    </style>
-
-    <style name="Pixel.Button.Menu.Continue" parent="Pixel.Button.Menu">
-        <item name="android:background">@drawable/btn_continue_frame</item>
-    </style>
-
-    <style name="Pixel.Button.Menu.Daily" parent="Pixel.Button.Menu">
+    <!-- Все кнопки меню: пустая рамка, настоящий текст и квадрат масти слева. -->
+    <style name="Pixel.Button.Menu.Icon" parent="Pixel.Button.Menu">
         <item name="android:background">@drawable/btn_stats_frame</item>
         <item name="android:textColor">@color/cream</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:paddingStart">34dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:drawablePadding">30dp</item>
     </style>
 
-    <style name="Pixel.Button.Menu.Rules" parent="Pixel.Button.Menu">
-        <item name="android:background">@drawable/btn_rules_frame</item>
+    <style name="Pixel.Button.Menu.NewGame" parent="Pixel.Button.Menu.Icon">
+        <item name="android:drawableStart">@drawable/menu_suit_hearts</item>
     </style>
 
-    <style name="Pixel.Button.Menu.Stats" parent="Pixel.Button.Menu">
-        <item name="android:background">@drawable/btn_stats_frame</item>
-        <item name="android:textColor">@color/cream</item>
-        <item name="android:textSize">18sp</item>
+    <style name="Pixel.Button.Menu.Continue" parent="Pixel.Button.Menu.Icon">
+        <item name="android:drawableStart">@drawable/menu_suit_spades</item>
     </style>
 
-    <style name="Pixel.Button.Menu.Settings" parent="Pixel.Button.Menu">
-        <item name="android:background">@drawable/btn_stats_frame</item>
-        <item name="android:textColor">@color/cream</item>
-        <item name="android:textSize">18sp</item>
+    <!-- Длинный текст задания дня автоматически уменьшается, чтобы не обрезаться. -->
+    <style name="Pixel.Button.Menu.Daily" parent="Pixel.Button.Menu.Icon">
+        <item name="android:drawableStart">@drawable/menu_suit_spades</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">13sp</item>
+        <item name="autoSizeMaxTextSize">17sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
     </style>
 
-    <style name="Pixel.Button.Settings" parent="Pixel.Button.Back">
+    <style name="Pixel.Button.Menu.Rules" parent="Pixel.Button.Menu.Icon">
+        <item name="android:drawableStart">@drawable/menu_suit_diamonds</item>
+    </style>
+
+    <style name="Pixel.Button.Menu.Stats" parent="Pixel.Button.Menu.Icon">
+        <item name="android:drawableStart">@drawable/menu_suit_hearts</item>
+    </style>
+
+    <style name="Pixel.Button.Menu.Settings" parent="Pixel.Button.Menu.Icon">
+        <item name="android:drawableStart">@drawable/menu_suit_diamonds</item>
+    </style>
+
+    <!-- Кнопки настроек используют пустую рамку, чтобы текст не накладывался. -->
+    <style name="Pixel.Button.Settings" parent="Pixel.Button">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">60dp</item>
+        <item name="android:background">@drawable/btn_stats_frame</item>
         <item name="android:textColor">@color/cream</item>
         <item name="android:textSize">16sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
     </style>
 
-    <style name="Pixel.Button.Back" parent="Pixel.Button">
-        <item name="android:layout_width">296dp</item>
-        <item name="android:layout_height">66dp</item>
-        <item name="android:background">@drawable/btn_menu_frame</item>
+    <style name="Pixel.Button.Home" parent="Pixel.Button">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/icon_home_frame</item>
     </style>
 
-    <style name="Pixel.Button.Game.NewGame" parent="Pixel.Button.Back">
+    <style name="Pixel.Button.Game.NewGame" parent="Pixel.Button.Menu">
         <item name="android:background">@drawable/btn_new_game_frame</item>
     </style>
 

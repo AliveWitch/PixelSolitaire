@@ -77,7 +77,8 @@
 
     <Button
         android:id="@+id/btnBack"
-        style="@style/Pixel.Button.Back"
+        style="@style/Pixel.Button.Home"
+        android:contentDescription="@string/victory_back_to_menu"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
