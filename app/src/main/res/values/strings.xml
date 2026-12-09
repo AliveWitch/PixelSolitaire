@@ -60,7 +60,7 @@
     <string name="rules_foundation_title">БАЗОВЫЕ СТОПКИ</string>
     <string name="rules_foundation_body">Карты собираются по возрастанию: от туза до короля одной масти.</string>
     <string name="rules_stock_title">КОЛОДА</string>
-    <string name="rules_stock_body">Нажмите на колоду, чтобы открыть следующую карту. Карты открываются по одной.</string>
+    <string name="rules_stock_body">Нажмите на колоду, чтобы открыть карты. В режиме «по 1 карте» открывается одна карта, в режиме «по 3 карты» — три за раз. Режим выбирается в настройках или по ссылке под меню.</string>
     <string name="rules_victory_title">ПОБЕДА</string>
     <string name="rules_victory_body">Игра завершается, когда все карты собраны в четырёх базовых стопках.</string>
     <string name="game_moves">Ходы: %1$d</string>
@@ -75,6 +75,7 @@
     <string name="victory_label_time">ВРЕМЯ</string>
     <string name="victory_new_game">Новая игра</string>
     <string name="victory_back_to_menu">В меню</string>
+    <string name="back_to_menu">В МЕНЮ</string>
     <string name="dead_end_title">ХОДОВ НЕТ</string>
     <string name="dead_end_subtitle">NO AVAILABLE MOVES</string>
     <string name="dead_end_message">Доступных ходов не осталось. Отмените последние ходы, чтобы попробовать другой вариант, или начните новую партию.</string>

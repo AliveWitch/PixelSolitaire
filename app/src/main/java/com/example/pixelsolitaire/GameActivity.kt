@@ -22,6 +22,7 @@ import com.example.pixelsolitaire.design.applyEmptySlot
 import com.example.pixelsolitaire.design.applySlotStyle
 import com.example.pixelsolitaire.design.createCardView
 import com.example.pixelsolitaire.design.renderCardFrame
+import com.example.pixelsolitaire.design.renderWasteCards
 import com.example.pixelsolitaire.game.GameState
 import com.example.pixelsolitaire.game.SolitaireGame
 import com.example.pixelsolitaire.game.Suit
@@ -514,21 +515,39 @@ class GameActivity : AppCompatActivity() {
             binding.tvStock.applySlotStyle("stock")
         }
 
-        val wasteCard = gameState.waste.lastOrNull()
-        if (wasteCard == null) {
-            binding.tvWaste.applyEmptySlot("waste")
-        } else {
-            val state = if (isWasteSelected) "selected" else "normal"
-            binding.tvWaste.renderCardFrame(
-                wasteCard,
-                state,
-                fallbackCardWidth,
-                fallbackCardHeight
-            )
-        }
+        renderWaste()
 
         binding.tvMoves.text = getString(R.string.game_moves, gameState.moves)
         renderFoundations()
+    }
+
+    // Отображает сброс: в режиме «по 3 карты» карты лежат веером.
+    private fun renderWaste() {
+        val visibleCount = minOf(gameState.waste.size, gameState.drawCount.coerceIn(1, 3))
+            .coerceAtLeast(1)
+        val fanOffset = dp(14)
+        val wasteWidth = fallbackCardWidth + fanOffset * (visibleCount - 1)
+
+        val params = binding.tvWaste.layoutParams
+        if (params.width != wasteWidth) {
+            params.width = wasteWidth
+            binding.tvWaste.layoutParams = params
+        }
+
+        if (gameState.waste.isEmpty()) {
+            binding.tvWaste.applyEmptySlot("waste")
+            return
+        }
+
+        val state = if (isWasteSelected) "selected" else "normal"
+        binding.tvWaste.renderWasteCards(
+            cards = gameState.waste,
+            visibleCount = visibleCount,
+            stateName = state,
+            cardWidthPx = fallbackCardWidth,
+            cardHeightPx = fallbackCardHeight,
+            fanOffsetPx = fanOffset
+        )
     }
 
     // Отображает базовые стопки

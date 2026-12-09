@@ -173,6 +173,40 @@ fun FrameLayout.renderCardFrame(
     )
 }
 
+// вставка веера последних карт сброса
+fun FrameLayout.renderWasteCards(
+    cards: List<Card>,
+    visibleCount: Int,
+    stateName: String,
+    cardWidthPx: Int,
+    cardHeightPx: Int,
+    fanOffsetPx: Int
+) {
+    removeAllViews()
+
+    val visibleCards = cards.takeLast(visibleCount.coerceAtLeast(1))
+    val sizeScale = cardWidthPx.toFloat() / PixelUi.cardWidth(context).toFloat()
+
+    visibleCards.forEachIndexed { index, card ->
+        // Золотая обводка только у верхней карты сброса.
+        val cardState = if (index == visibleCards.lastIndex) stateName else "normal"
+
+        addView(
+            createCardView(
+                context = context,
+                card = card,
+                stateName = cardState,
+                widthPx = cardWidthPx,
+                heightPx = cardHeightPx,
+                sizeScale = sizeScale
+            ),
+            FrameLayout.LayoutParams(cardWidthPx, cardHeightPx).apply {
+                leftMargin = index * fanOffsetPx
+            }
+        )
+    }
+}
+
 // создание View карты
 fun createCardView(
     context: Context,
