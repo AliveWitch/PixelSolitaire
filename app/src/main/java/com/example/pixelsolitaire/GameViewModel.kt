@@ -24,12 +24,16 @@ class GameViewModel : ViewModel() {
     // Защита от повторной отметки выполнения задания.
     var dailyChallengeCompleted: Boolean = false
 
+    // Сколько подсказок уже использовано в текущей партии.
+    var hintsUsed: Int = 0
+
     fun newGame(drawCount: Int = 1, seed: Long? = null): GameState {
         val state = solitaireGame.createNewGame(drawCount, seed)
         gameState = state
         undoStack.clear()
         elapsedSeconds = 0L
         isGameOver = false
+        hintsUsed = 0
         return state
     }
 
@@ -38,6 +42,7 @@ class GameViewModel : ViewModel() {
         undoStack.clear()
         elapsedSeconds = savedSeconds
         isGameOver = false
+        hintsUsed = 0
     }
 
     fun saveUndoState() {

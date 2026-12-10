@@ -16,6 +16,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
 import com.example.pixelsolitaire.ads.InterstitialAdController
+import com.example.pixelsolitaire.ads.RewardedAdController
 import com.example.pixelsolitaire.databinding.ActivityGameBinding
 import com.example.pixelsolitaire.design.PixelUi
 import com.example.pixelsolitaire.design.applyEmptySlot
@@ -42,6 +43,7 @@ class GameActivity : AppCompatActivity() {
     private val solitaireGame = SolitaireGame()
     private lateinit var viewModel: GameViewModel
     private lateinit var interstitialAds: InterstitialAdController
+    private lateinit var rewardedAds: RewardedAdController
 
     // Возвращает текущее состояние партии
     private val gameState: GameState get() = requireNotNull(viewModel.gameState) { "Игра не инициализирована" }
@@ -61,6 +63,9 @@ class GameActivity : AppCompatActivity() {
 
     // Окно тупика показывается один раз до следующего действия игрока.
     private var lossDialogShown = false
+
+    // Защита от повторного запроса подсказки, пока грузится реклама.
+    private var isHintPending = false
 
     // Источник текущего перетаскивания
     private data class DragSource(
@@ -117,6 +122,8 @@ class GameActivity : AppCompatActivity() {
         viewModel = ViewModelProvider(this)[GameViewModel::class.java]
         interstitialAds = InterstitialAdController(this)
         interstitialAds.preload()
+        rewardedAds = RewardedAdController(this)
+        rewardedAds.preload()
 
         binding.tvStock.applySlotStyle("stock")
 
@@ -842,14 +849,42 @@ class GameActivity : AppCompatActivity() {
         hintDestinationSuit = null
     }
 
-    // Показывает возможный ход.
+    // Показывает подсказку: первая в партии бесплатно, следующие — за рекламу.
     private fun showHint() {
+        if (isHintPending) return
+
         val hint = findHint()
         if (hint == null) {
             android.widget.Toast.makeText(this, R.string.hint_no_moves, android.widget.Toast.LENGTH_SHORT).show()
             return
         }
 
+        if (viewModel.hintsUsed == 0) {
+            viewModel.hintsUsed++
+            applyHint(hint)
+            return
+        }
+
+        isHintPending = true
+        rewardedAds.show { granted ->
+            isHintPending = false
+            if (isFinishing || isDestroyed) return@show
+            if (granted) {
+                viewModel.hintsUsed++
+                applyHint(hint)
+            } else {
+                // Показ прерван: подсказка не выдаётся, но следующая попытка снова доступна.
+                android.widget.Toast.makeText(
+                    this,
+                    R.string.hint_ad_cancelled,
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+
+    // Подсвечивает найденный ход.
+    private fun applyHint(hint: HintMove) {
         clearSelection()
         if (hint.drawStock) {
             highlightStock()
@@ -1171,6 +1206,9 @@ class GameActivity : AppCompatActivity() {
         stopTimer()
         if (::interstitialAds.isInitialized) {
             interstitialAds.destroy()
+        }
+        if (::rewardedAds.isInitialized) {
+            rewardedAds.destroy()
         }
 
         super.onDestroy()

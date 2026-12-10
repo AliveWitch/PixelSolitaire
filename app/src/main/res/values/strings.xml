@@ -23,6 +23,7 @@
     <string name="stats_empty_value">—</string>
     <string name="stats_percent_value">%1$d%%</string>
     <string name="hint_no_moves">Нет доступных ходов</string>
+    <string name="hint_ad_cancelled">Посмотрите рекламу до конца, чтобы получить подсказку</string>
     <string name="auto_collect">СОБРАТЬ</string>
     <string name="draw_mode_one">Режим: по 1 карте</string>
     <string name="draw_mode_three">Режим: по 3 карты</string>

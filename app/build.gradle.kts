@@ -13,11 +13,13 @@ val keystoreProperties = Properties().apply {
     }
 }
 
-// Боевой ID блока межстраничной рекламы передаётся при сборке:
-// .\gradlew assembleRelease -PyandexInterstitialAdUnitId=ваш-id
-// Без него release собирается без рекламы, чтобы в магазин не попал демоблок.
+// Боевые ID блоков рекламы передаются при сборке:
+// .\gradlew assembleRelease -PyandexInterstitialAdUnitId=ваш-id -PyandexRewardedAdUnitId=ваш-id
+// Без них release собирается без рекламы, чтобы в магазин не попал демоблок.
 val yandexInterstitialAdUnitId =
     (findProperty("yandexInterstitialAdUnitId") as String?)?.trim().orEmpty()
+val yandexRewardedAdUnitId =
+    (findProperty("yandexRewardedAdUnitId") as String?)?.trim().orEmpty()
 
 android {
     namespace = "com.example.pixelsolitaire"
@@ -53,11 +55,16 @@ android {
 
     buildTypes {
         debug {
-            // В debug всегда используется демонстрационный блок Яндекса.
+            // В debug всегда используются демонстрационные блоки Яндекса.
             buildConfigField(
                 "String",
                 "YANDEX_INTERSTITIAL_AD_UNIT_ID",
                 "\"demo-interstitial-yandex\""
+            )
+            buildConfigField(
+                "String",
+                "YANDEX_REWARDED_AD_UNIT_ID",
+                "\"demo-rewarded-yandex\""
             )
         }
         release {
@@ -70,6 +77,11 @@ android {
                 "String",
                 "YANDEX_INTERSTITIAL_AD_UNIT_ID",
                 "\"$yandexInterstitialAdUnitId\""
+            )
+            buildConfigField(
+                "String",
+                "YANDEX_REWARDED_AD_UNIT_ID",
+                "\"$yandexRewardedAdUnitId\""
             )
             optimization {
                 enable = true

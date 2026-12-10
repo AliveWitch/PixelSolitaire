@@ -181,17 +181,10 @@
         <item name="android:drawableStart">@drawable/menu_suit_spades</item>
     </style>
 
-    <!-- Большая кнопка возврата в меню с домиком, как в игровой кнопке. -->
-    <style name="Pixel.Button.BackToMenu" parent="Pixel.Button">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">58dp</item>
-        <item name="android:background">@drawable/btn_stats_frame</item>
-        <item name="android:textColor">@color/cream</item>
-        <item name="android:textSize">17sp</item>
-        <item name="android:gravity">center_vertical|start</item>
-        <item name="android:paddingStart">34dp</item>
-        <item name="android:paddingEnd">8dp</item>
-        <item name="android:drawablePadding">30dp</item>
+    <!-- Большая кнопка возврата в меню: того же размера, что и кнопки главного меню. -->
+    <style name="Pixel.Button.BackToMenu" parent="Pixel.Button.Menu.Icon">
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:layout_marginEnd">16dp</item>
         <item name="android:drawableStart">@drawable/menu_home</item>
     </style>
 
@@ -207,16 +200,15 @@
         <item name="android:paddingEnd">12dp</item>
     </style>
 
-    <style name="Pixel.Button.Game.NewGame" parent="Pixel.Button.Menu">
-        <item name="android:background">@drawable/btn_new_game_frame</item>
-    </style>
-
+    <!-- Второстепенная кнопка автосбора: та же ширина, что у кнопок меню. -->
     <style name="Pixel.Button.Game.AutoCollect" parent="Pixel.Button">
-        <item name="android:layout_width">108dp</item>
-        <item name="android:layout_height">66dp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">58dp</item>
+        <item name="android:layout_marginStart">20dp</item>
+        <item name="android:layout_marginEnd">20dp</item>
         <item name="android:background">@drawable/btn_stats_frame</item>
         <item name="android:textColor">@color/cream</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">15sp</item>
     </style>
 
     <style name="Pixel.Text.DialogTitle" parent="Pixel.Text">
